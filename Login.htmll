@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - الإسعافات الأولية</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5f2, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #176b5b;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: right;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #176b5b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b5b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125446;
+        }
+
+        .error {
+            color: #d33;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">🩺</div>
+
+        <h1>الإسعافات الأولية</h1>
+
+        <p>مرحباً بك، سجلي دخولك للمتابعة</p>
+
+        <form onsubmit="login(event)">
+
+            <input 
+                type="text" 
+                id="username" 
+                placeholder="اسم المستخدم"
+                required
+            >
+
+            <input 
+                type="password" 
+                id="password" 
+                placeholder="كلمة المرور"
+                required
+            >
+
+            <button type="submit">تسجيل الدخول</button>
+
+        </form>
+
+        <div class="error" id="error">
+            تأكدي من إدخال البيانات
+        </div>
+
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username !== "" && password !== "") {
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("error").style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
